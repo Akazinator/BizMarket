@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>БизнесМаркет — продажа готового бизнеса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1e6f5c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: white;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-primary {
+            background: #1e6f5c;
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0f5a4a;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            padding: 32px 0 16px 0;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .filters {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin: 16px 0 32px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #5b6e8c;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .reset-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 32px 0 48px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+
+        .category-badge-img {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 12px;
+            display: inline-block;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e6f5c;
+            margin: 12px 0 8px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #556b8a;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1f4e46;
+        }
+
+        .card-footer {
+            border-top: 1px solid #edf2f7;
+            padding: 12px 20px 16px;
+            font-size: 13px;
+            color: #5b6e8c;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 32px;
+            margin: 20px 0;
+        }
+
+        .empty-state h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: #2d3e50;
+        }
+
+        .empty-state p {
+            color: #5b6e8c;
+            margin-bottom: 24px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 28px;
+        }
+
+        .modal-card h3 {
+            margin-bottom: 20px;
+        }
+
+        .modal-card input, .modal-card select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 0 16px; }
+            .filters { flex-direction: column; align-items: stretch; }
+            .reset-btn { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="nav">
+            <div class="logo">🏢 Biz<span style="background:none; color:#2c7a6e;">Market</span></div>
+            <div class="nav-buttons">
+                <button class="btn" id="addListingBtn">➕ Разместить бизнес</button>
+                <button class="btn btn-primary">⭐ Избранное</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Готовый бизнес на продажу</h1>
+        <p>Разместите своё предложение — покупатели уже ждут</p>
+    </div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label>📂 Категория</label>
+            <select id="categoryFilter">
+                <option value="all">Все</option>
+                <option value="cafe">Кафе/Рестораны</option>
+                <option value="retail">Розничная торговля</option>
+                <option value="online">Интернет-магазины</option>
+                <option value="service">Услуги/Сервис</option>
+                <option value="manufacturing">Производство</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>💰 Цена до (₽)</label>
+            <input type="number" id="priceFilter" placeholder="Любая">
+        </div>
+        <div class="filter-group">
+            <label>📍 Город</label>
+            <input type="text" id="cityFilter" placeholder="Например, Москва">
+        </div>
+        <button class="reset-btn" id="resetFilters">Сбросить фильтры</button>
+    </div>
+
+    <div id="listingsContainer" class="listings"></div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-card">
+        <h3>Новое объявление о продаже бизнеса</h3>
+        <label>Название бизнеса</label>
+        <input type="text" id="newTitle" placeholder="Кофейня «Домашняя»">
+        <label>Категория</label>
+        <select id="newCategory">
+            <option value="cafe">Кафе/Рестораны</option>
+            <option value="retail">Розничная торговля</option>
+            <option value="online">Интернет-магазины</option>
+            <option value="service">Услуги/Сервис</option>
+            <option value="manufacturing">Производство</option>
+        </select>
+        <label>Цена (₽)</label>
+        <input type="number" id="newPrice" placeholder="2500000">
+        <label>Город</label>
+        <input type="text" id="newCity" placeholder="Санкт-Петербург">
+        <label>Краткое описание</label>
+        <input type="text" id="newDesc" placeholder="Прибыльный бизнес с постоянными клиентами">
+        <label>Ссылка на фото (URL)</label>
+        <input type="text" id="newImageUrl" placeholder="https://example.com/photo.jpg или оставьте пустым">
+        <div class="modal-actions">
+            <button class="btn" id="closeModal">Отмена</button>
+            <button class="btn btn-primary" id="saveListing">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Пустой массив — нет ни одного объявления
+    let listings = [];
+    let nextId = 1;
+
+    function getCategoryLabel(cat) {
+        const labels = {
+            cafe: "☕ Кафе/Ресторан",
+            retail: "🛍️ Розница",
+            online: "💻 Интернет-магазин",
+            service: "🔧 Услуги",
+            manufacturing: "🏭 Производство"
+        };
+        return labels[cat] || cat;
+    }
+
+    function renderListings() {
+        const category = document.getElementById("categoryFilter").value;
+        const priceLimit = parseFloat(document.getElementById("priceFilter").value);
+        const cityFilterRaw = document.getElementById("cityFilter").value.trim().toLowerCase();
+
+        let filtered = [...listings];
+
+        if (category !== "all") filtered = filtered.filter(item => item.category === category);
+        if (!isNaN(priceLimit) && priceLimit > 0) filtered = filtered.filter(item => item.price <= priceLimit);
+        if (cityFilterRaw !== "") filtered = filtered.filter(item => item.city.toLowerCase().includes(cityFilterRaw));
+
+        const container = document.getElementById("listingsContainer");
+        
+        if (filtered.length === 0 && listings.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3>📭 Пока нет объявлений</h3>
+                    <p>Станьте первым продавцом — разместите свой бизнес</p>
+                    <button class="btn btn-primary" id="emptyStateAddBtn" style="margin-top: 16px;">➕ Разместить бизнес</button>
+                </div>
+            `;
+            const emptyBtn = document.getElementById("emptyStateAddBtn");
+            if (emptyBtn) emptyBtn.addEventListener("click", openModal);
+            return;
+        }
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-state"><h3>😕 Ничего не найдено</h3><p>Попробуйте изменить параметры поиска</p></div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(item => {
+            const formattedPrice = new Intl.NumberFormat('ru-RU').format(item.price) + " ₽";
+            const catLabel = getCategoryLabel(item.category);
+            const bgImage = item.imageUrl ? `url(${item.imageUrl})` : `linear-gradient(135deg, #bc9a6c, #6d4c2c)`;
+            
+            return `
+                <div class="card" data-id="${item.id}">
+                    <div class="card-image" style="background-image: ${bgImage}; background-size: cover; background-position: center;">
+                        <span class="category-badge-img">${catLabel}</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">${escapeHtml(item.title)}</div>
+                        <div class="card-price">${formattedPrice}</div>
+                        <div class="card-meta">
+                            <span>📍 ${escapeHtml(item.city)}</span>
+                            <span class="badge">${catLabel}</span>
+                        </div>
+                        <div>${escapeHtml(item.description.substring(0, 80))}${item.description.length > 80 ? '...' : ''}</div>
+                    </div>
+                    <div class="card-footer">
+                        <span>📅 ${item.date}</span>
+                        <span>🔍 Подробнее</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const id = parseInt(card.dataset.id);
+                const biz = listings.find(l => l.id === id);
+                if(biz) {
+                    alert(`🔹 ${biz.title}\n💰 ${biz.price.toLocaleString()} ₽\n📍 ${biz.city}\n📝 ${biz.description}\n\nСвяжитесь с продавцом: +7 (999) 123-45-67`);
+                }
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function addNewListing() {
+        const title = document.getElementById("newTitle").value.trim();
+        const category = document.getElementById("newCategory").value;
+        const price = parseFloat(document.getElementById("newPrice").value);
+        const city = document.getElementById("newCity").value.trim();
+        const desc = document.getElementById("newDesc").value.trim();
+        let imageUrl = document.getElementById("newImageUrl").value.trim();
+
+        if (!title || !city || !desc || isNaN(price) || price <= 0) {
+            alert("Пожалуйста, заполните все поля корректно (название, цена, город, описание)");
+            return false;
+        }
+        
+        if (imageUrl === "") {
+            const defaultImages = {
+                cafe: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=400&fit=crop",
+                retail: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=400&fit=crop",
+                online: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
+                service: "https://images.unsplash.com/photo-1486006920555-c477950d1c39?w=600&h=400&fit=crop",
+                manufacturing: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&h=400&fit=crop"
+            };
+            imageUrl = defaultImages[category];
+        }
+
+        const today = new Date().toISOString().slice(0,10);
+        const newBiz = {
+            id: nextId++,
+            title: title,
+            category: category,
+            price: price,
+            city: city,
+            description: desc,
+            date: today,
+            imageUrl: imageUrl
+        };
+        listings.unshift(newBiz);
+        renderListings();
+        closeModal();
+        return true;
+    }
+
+    function openModal() { document.getElementById("modal").style.display = "flex"; }
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+        document.getElementById("newTitle").value = "";
+        document.getElementById("newCategory").value = "cafe";
+        document.getElementById("newPrice").value = "";
+        document.getElementById("newCity").value = "";
+        document.getElementById("newDesc").value = "";
+        document.getElementById("newImageUrl").value = "";
+    }
+
+    function resetFilters() {
+        document.getElementById("categoryFilter").value = "all";
+        document.getElementById("priceFilter").value = "";
+        document.getElementById("cityFilter").value = "";
+        renderListings();
+    }
+
+    document.getElementById("categoryFilter").addEventListener("change", renderListings);
+    document.getElementById("priceFilter").addEventListener("input", renderListings);
+    document.getElementById("cityFilter").addEventListener("input", renderListings);
+    document.getElementById("resetFilters").addEventListener("click", resetFilters);
+    document.getElementById("addListingBtn").addEventListener("click", openModal);
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("saveListing").addEventListener("click", addNewListing);
+    window.addEventListener("click", (e) => { if (e.target === document.getElementById("modal")) closeModal(); });
+
+    // Первый рендер — пустая страница
+    renderListings();
+</script>
+</body>
+</html>
