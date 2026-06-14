@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>БизнесМаркет — продажа готового бизнеса</title>
+    <title>БизнесМаркет — продажа готового бизнеса с избранным</title>
     <style>
         * {
             margin: 0;
@@ -48,6 +48,12 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
         }
 
         .btn {
@@ -73,6 +79,16 @@
             transform: translateY(-1px);
         }
 
+        .btn-danger {
+            background: #ef4444;
+            border: none;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
         .hero {
             padding: 32px 0 16px 0;
         }
@@ -80,6 +96,40 @@
         .hero h1 {
             font-size: 32px;
             font-weight: 700;
+        }
+
+        /* Вкладки */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0 20px 0;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #64748b;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .tab.active {
+            color: #1e6f5c;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #1e6f5c;
         }
 
         .filters {
@@ -142,11 +192,59 @@
             cursor: pointer;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         .card:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 30px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .delete-card {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .delete-card:hover {
+            background: #dc2626;
+            transform: scale(1.05);
         }
 
         .card-image {
@@ -181,6 +279,7 @@
             font-size: 20px;
             font-weight: 700;
             margin-bottom: 8px;
+            padding-right: 30px;
         }
 
         .card-price {
@@ -236,6 +335,153 @@
             margin-bottom: 24px;
         }
 
+        /* Модалка детального просмотра */
+        .detail-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .detail-card {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .detail-content {
+            padding: 28px;
+        }
+
+        .detail-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .detail-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e6f5c;
+            margin: 16px 0;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            margin: 16px 0;
+            padding: 16px 0;
+            border-top: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .detail-desc {
+            margin: 20px 0;
+            line-height: 1.5;
+            color: #334155;
+        }
+
+        .seller-phone {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 16px;
+            margin: 16px 0;
+            font-weight: 600;
+        }
+
+        .chat-section {
+            margin-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .chat-messages {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 16px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 16px;
+            max-width: 85%;
+        }
+
+        .message-user {
+            background: #1e6f5c;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message-seller {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            outline: none;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Модалка добавления */
         .modal {
             display: none;
             position: fixed;
@@ -253,10 +499,6 @@
             width: 90%;
             border-radius: 32px;
             padding: 28px;
-        }
-
-        .modal-card h3 {
-            margin-bottom: 20px;
         }
 
         .modal-card input, .modal-card select {
@@ -277,7 +519,9 @@
         @media (max-width: 640px) {
             .container { padding: 0 16px; }
             .filters { flex-direction: column; align-items: stretch; }
-            .reset-btn { margin-top: 0; }
+            .detail-card { margin: 60px 0; }
+            .detail-image { height: 200px; }
+            .tab { padding: 8px 16px; font-size: 14px; }
         }
     </style>
 </head>
@@ -286,10 +530,10 @@
 <div class="header">
     <div class="container">
         <div class="nav">
-            <div class="logo">🏢 Biz<span style="background:none; color:#2c7a6e;">Market</span></div>
+            <div class="logo" onclick="location.reload()">🏢 Biz<span style="background:none; color:#2c7a6e;">Market</span></div>
             <div class="nav-buttons">
                 <button class="btn" id="addListingBtn">➕ Разместить бизнес</button>
-                <button class="btn btn-primary">⭐ Избранное</button>
+                <button class="btn" id="clearAllBtn" style="border-color: #ef4444; color: #ef4444;">🗑️ Очистить всё</button>
             </div>
         </div>
     </div>
@@ -301,7 +545,13 @@
         <p>Разместите своё предложение — покупатели уже ждут</p>
     </div>
 
-    <div class="filters">
+    <!-- Вкладки -->
+    <div class="tabs">
+        <button class="tab active" data-tab="all">📋 Все объявления</button>
+        <button class="tab" data-tab="favorites">⭐ Избранное <span id="favoritesCount" style="margin-left: 5px; font-size: 12px; background: #e2e8f0; padding: 2px 8px; border-radius: 20px;">0</span></button>
+    </div>
+
+    <div class="filters" id="filtersPanel">
         <div class="filter-group">
             <label>📂 Категория</label>
             <select id="categoryFilter">
@@ -327,12 +577,19 @@
     <div id="listingsContainer" class="listings"></div>
 </div>
 
+<!-- Детальная модалка с чатом -->
+<div id="detailModal" class="detail-modal">
+    <button class="close-detail" id="closeDetailBtn">✕</button>
+    <div class="detail-card" id="detailCard"></div>
+</div>
+
+<!-- Модалка добавления -->
 <div id="modal" class="modal">
     <div class="modal-card">
         <h3>Новое объявление о продаже бизнеса</h3>
-        <label>Название бизнеса</label>
+        <label>Название бизнеса *</label>
         <input type="text" id="newTitle" placeholder="Кофейня «Домашняя»">
-        <label>Категория</label>
+        <label>Категория *</label>
         <select id="newCategory">
             <option value="cafe">Кафе/Рестораны</option>
             <option value="retail">Розничная торговля</option>
@@ -340,12 +597,14 @@
             <option value="service">Услуги/Сервис</option>
             <option value="manufacturing">Производство</option>
         </select>
-        <label>Цена (₽)</label>
+        <label>Цена (₽) *</label>
         <input type="number" id="newPrice" placeholder="2500000">
-        <label>Город</label>
+        <label>Город *</label>
         <input type="text" id="newCity" placeholder="Санкт-Петербург">
-        <label>Краткое описание</label>
+        <label>Краткое описание *</label>
         <input type="text" id="newDesc" placeholder="Прибыльный бизнес с постоянными клиентами">
+        <label>📞 Телефон для связи *</label>
+        <input type="tel" id="newPhone" placeholder="+7 999 123-45-67">
         <label>Ссылка на фото (URL)</label>
         <input type="text" id="newImageUrl" placeholder="https://example.com/photo.jpg или оставьте пустым">
         <div class="modal-actions">
@@ -356,9 +615,61 @@
 </div>
 
 <script>
-    // Пустой массив — нет ни одного объявления
+    // Загрузка данных из localStorage
     let listings = [];
+    let favorites = new Set(); // Set для хранения ID избранных объявлений
     let nextId = 1;
+    let currentTab = 'all';
+    let currentChatBusiness = null;
+
+    function saveToLocalStorage() {
+        localStorage.setItem('businessListings', JSON.stringify(listings));
+        localStorage.setItem('nextId', nextId.toString());
+        localStorage.setItem('favorites', JSON.stringify([...favorites]));
+    }
+
+    function loadFromLocalStorage() {
+        const saved = localStorage.getItem('businessListings');
+        const savedNextId = localStorage.getItem('nextId');
+        const savedFavorites = localStorage.getItem('favorites');
+        
+        if (saved) {
+            listings = JSON.parse(saved);
+        } else {
+            listings = [];
+        }
+        
+        if (savedNextId) {
+            nextId = parseInt(savedNextId);
+        } else {
+            nextId = 1;
+        }
+        
+        if (savedFavorites) {
+            const favArray = JSON.parse(savedFavorites);
+            favorites = new Set(favArray);
+        } else {
+            favorites = new Set();
+        }
+    }
+
+    function toggleFavorite(id) {
+        if (favorites.has(id)) {
+            favorites.delete(id);
+        } else {
+            favorites.add(id);
+        }
+        saveToLocalStorage();
+        renderListings();
+        updateFavoritesCount();
+    }
+
+    function updateFavoritesCount() {
+        const countSpan = document.getElementById('favoritesCount');
+        if (countSpan) {
+            countSpan.textContent = favorites.size;
+        }
+    }
 
     function getCategoryLabel(cat) {
         const labels = {
@@ -371,34 +682,78 @@
         return labels[cat] || cat;
     }
 
+    function deleteListing(id) {
+        if (confirm('Вы уверены, что хотите удалить это объявление?')) {
+            listings = listings.filter(item => item.id !== id);
+            favorites.delete(id);
+            saveToLocalStorage();
+            renderListings();
+            updateFavoritesCount();
+        }
+    }
+
+    function clearAllListings() {
+        if (confirm('⚠️ ВНИМАНИЕ! Это действие удалит ВСЕ объявления без возможности восстановления. Вы уверены?')) {
+            listings = [];
+            favorites.clear();
+            nextId = 1;
+            saveToLocalStorage();
+            renderListings();
+            updateFavoritesCount();
+        }
+    }
+
     function renderListings() {
         const category = document.getElementById("categoryFilter").value;
         const priceLimit = parseFloat(document.getElementById("priceFilter").value);
         const cityFilterRaw = document.getElementById("cityFilter").value.trim().toLowerCase();
 
         let filtered = [...listings];
-
+        
+        // Если на вкладке "Избранное" - показываем только избранные
+        if (currentTab === 'favorites') {
+            filtered = filtered.filter(item => favorites.has(item.id));
+        }
+        
+        // Применяем фильтры
         if (category !== "all") filtered = filtered.filter(item => item.category === category);
         if (!isNaN(priceLimit) && priceLimit > 0) filtered = filtered.filter(item => item.price <= priceLimit);
         if (cityFilterRaw !== "") filtered = filtered.filter(item => item.city.toLowerCase().includes(cityFilterRaw));
 
         const container = document.getElementById("listingsContainer");
         
-        if (filtered.length === 0 && listings.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <h3>📭 Пока нет объявлений</h3>
-                    <p>Станьте первым продавцом — разместите свой бизнес</p>
-                    <button class="btn btn-primary" id="emptyStateAddBtn" style="margin-top: 16px;">➕ Разместить бизнес</button>
-                </div>
-            `;
-            const emptyBtn = document.getElementById("emptyStateAddBtn");
-            if (emptyBtn) emptyBtn.addEventListener("click", openModal);
-            return;
-        }
-        
         if (filtered.length === 0) {
-            container.innerHTML = `<div class="empty-state"><h3>😕 Ничего не найдено</h3><p>Попробуйте изменить параметры поиска</p></div>`;
+            let message = '';
+            if (currentTab === 'favorites') {
+                message = `
+                    <div class="empty-state">
+                        <h3>⭐ Нет избранных объявлений</h3>
+                        <p>Добавляйте понравившиеся бизнесы в избранное, и они появятся здесь</p>
+                        <button class="btn btn-primary" id="goToAllBtn" style="margin-top: 16px;">📋 Посмотреть все объявления</button>
+                    </div>
+                `;
+            } else {
+                message = `
+                    <div class="empty-state">
+                        <h3>📭 Пока нет объявлений</h3>
+                        <p>Станьте первым продавцом — разместите свой бизнес</p>
+                        <button class="btn btn-primary" id="emptyStateAddBtn" style="margin-top: 16px;">➕ Разместить бизнес</button>
+                    </div>
+                `;
+            }
+            container.innerHTML = message;
+            
+            if (currentTab === 'favorites') {
+                const goToAllBtn = document.getElementById("goToAllBtn");
+                if (goToAllBtn) {
+                    goToAllBtn.addEventListener("click", () => {
+                        document.querySelector('.tab[data-tab="all"]').click();
+                    });
+                }
+            } else {
+                const emptyBtn = document.getElementById("emptyStateAddBtn");
+                if (emptyBtn) emptyBtn.addEventListener("click", openModal);
+            }
             return;
         }
 
@@ -406,9 +761,14 @@
             const formattedPrice = new Intl.NumberFormat('ru-RU').format(item.price) + " ₽";
             const catLabel = getCategoryLabel(item.category);
             const bgImage = item.imageUrl ? `url(${item.imageUrl})` : `linear-gradient(135deg, #bc9a6c, #6d4c2c)`;
+            const isFavorite = favorites.has(item.id);
             
             return `
                 <div class="card" data-id="${item.id}">
+                    <button class="delete-card" data-id="${item.id}" onclick="event.stopPropagation(); deleteListing(${item.id})">✕</button>
+                    <button class="favorite-btn" data-id="${item.id}" onclick="event.stopPropagation(); toggleFavorite(${item.id})">
+                        ${isFavorite ? '❤️' : '🤍'}
+                    </button>
                     <div class="card-image" style="background-image: ${bgImage}; background-size: cover; background-position: center;">
                         <span class="category-badge-img">${catLabel}</span>
                     </div>
@@ -431,15 +791,97 @@
 
         document.querySelectorAll('.card').forEach(card => {
             card.addEventListener('click', (e) => {
+                if (e.target.classList && (e.target.classList.contains('delete-card') || e.target.classList.contains('favorite-btn'))) return;
                 const id = parseInt(card.dataset.id);
                 const biz = listings.find(l => l.id === id);
-                if(biz) {
-                    alert(`🔹 ${biz.title}\n💰 ${biz.price.toLocaleString()} ₽\n📍 ${biz.city}\n📝 ${biz.description}\n\nСвяжитесь с продавцом: +7 (999) 123-45-67`);
-                }
+                if(biz) openDetail(biz);
             });
         });
     }
 
+    function openDetail(business) {
+        currentChatBusiness = business;
+        
+        const detailHTML = `
+            <div class="detail-image" style="background-image: url(${business.imageUrl || 'https://via.placeholder.com/600x400?text=Фото+бизнеса'});"></div>
+            <div class="detail-content">
+                <div class="detail-title">${escapeHtml(business.title)}</div>
+                <div class="detail-price">${new Intl.NumberFormat('ru-RU').format(business.price)} ₽</div>
+                <div class="detail-meta">
+                    <span>📍 ${escapeHtml(business.city)}</span>
+                    <span>📂 ${getCategoryLabel(business.category)}</span>
+                    <span>📅 ${business.date}</span>
+                </div>
+                <div class="detail-desc">
+                    <strong>Описание:</strong><br>
+                    ${escapeHtml(business.description)}
+                </div>
+                <div class="seller-phone">
+                    📞 Телефон продавца: <strong>${escapeHtml(business.phone)}</strong>
+                </div>
+                
+                <div class="chat-section">
+                    <h4>💬 Чат с продавцом</h4>
+                    <div class="chat-messages" id="chatMessages">
+                        <div style="text-align: center; color: #94a3b8; padding: 20px;">Напишите свой вопрос</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ваше сообщение...">
+                        <button class="btn btn-primary" id="sendMessageBtn">Отправить</button>
+                    </div>
+                </div>
+                
+                <div class="detail-actions">
+                    <button class="btn" id="callSellerBtn">📞 Позвонить</button>
+                    <button class="btn btn-primary" id="whatsappBtn">💬 WhatsApp</button>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("detailCard").innerHTML = detailHTML;
+        document.getElementById("detailModal").style.display = "flex";
+        
+        const chatInput = document.getElementById("chatInput");
+        const sendBtn = document.getElementById("sendMessageBtn");
+        
+        function addMessage(text, isUser) {
+            const chatContainer = document.getElementById("chatMessages");
+            if (chatContainer.querySelector('.chat-placeholder') || chatContainer.children.length === 1) {
+                chatContainer.innerHTML = '';
+            }
+            const msgDiv = document.createElement("div");
+            msgDiv.className = `message ${isUser ? 'message-user' : 'message-seller'}`;
+            msgDiv.innerHTML = `<strong>${isUser ? 'Вы' : escapeHtml(currentChatBusiness.title.split(' ')[0])}:</strong> ${escapeHtml(text)}`;
+            chatContainer.appendChild(msgDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        sendBtn.onclick = () => {
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            addMessage(msg, true);
+            chatInput.value = "";
+            
+            setTimeout(() => {
+                const autoReply = "Спасибо за интерес! Могу ответить на все вопросы по бизнесу. Позвоните или напишите, договоримся о просмотре.";
+                addMessage(autoReply, false);
+            }, 1000);
+        };
+        
+        chatInput.onkeypress = (e) => {
+            if (e.key === 'Enter') sendBtn.onclick();
+        };
+        
+        document.getElementById("callSellerBtn").onclick = () => {
+            alert(`Свяжитесь с продавцом по телефону: ${business.phone}`);
+        };
+        
+        document.getElementById("whatsappBtn").onclick = () => {
+            const cleanPhone = business.phone.replace(/[^0-9+]/g, '');
+            window.open(`https://wa.me/${cleanPhone}?text=Здравствуйте!%20Интересует%20${encodeURIComponent(business.title)}`, '_blank');
+        };
+    }
+    
     function escapeHtml(str) {
         if (!str) return '';
         return str.replace(/[&<>]/g, function(m) {
@@ -456,10 +898,19 @@
         const price = parseFloat(document.getElementById("newPrice").value);
         const city = document.getElementById("newCity").value.trim();
         const desc = document.getElementById("newDesc").value.trim();
+        const phone = document.getElementById("newPhone").value.trim();
         let imageUrl = document.getElementById("newImageUrl").value.trim();
 
         if (!title || !city || !desc || isNaN(price) || price <= 0) {
-            alert("Пожалуйста, заполните все поля корректно (название, цена, город, описание)");
+            alert("Пожалуйста, заполните все обязательные поля: название, цена, город, описание");
+            return false;
+        }
+        if (!phone) {
+            alert("Укажите телефон для связи");
+            return false;
+        }
+        if (phone.length < 5) {
+            alert("Введите корректный номер телефона");
             return false;
         }
         
@@ -482,10 +933,12 @@
             price: price,
             city: city,
             description: desc,
+            phone: phone,
             date: today,
             imageUrl: imageUrl
         };
         listings.unshift(newBiz);
+        saveToLocalStorage();
         renderListings();
         closeModal();
         return true;
@@ -499,6 +952,7 @@
         document.getElementById("newPrice").value = "";
         document.getElementById("newCity").value = "";
         document.getElementById("newDesc").value = "";
+        document.getElementById("newPhone").value = "";
         document.getElementById("newImageUrl").value = "";
     }
 
@@ -509,16 +963,55 @@
         renderListings();
     }
 
+    // Инициализация
+    loadFromLocalStorage();
+    
+    if (listings.length > 0) {
+        const maxId = Math.max(...listings.map(l => l.id), 0);
+        if (maxId >= nextId) nextId = maxId + 1;
+    }
+    
+    // Обработчики вкладок
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const tabName = tab.dataset.tab;
+            currentTab = tabName;
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            
+            // Показываем/скрываем фильтры на вкладке "Избранное"
+            const filtersPanel = document.getElementById('filtersPanel');
+            if (tabName === 'favorites') {
+                filtersPanel.style.display = 'flex';
+            } else {
+                filtersPanel.style.display = 'flex';
+            }
+            
+            renderListings();
+        });
+    });
+    
     document.getElementById("categoryFilter").addEventListener("change", renderListings);
     document.getElementById("priceFilter").addEventListener("input", renderListings);
     document.getElementById("cityFilter").addEventListener("input", renderListings);
     document.getElementById("resetFilters").addEventListener("click", resetFilters);
     document.getElementById("addListingBtn").addEventListener("click", openModal);
+    document.getElementById("clearAllBtn").addEventListener("click", clearAllListings);
     document.getElementById("closeModal").addEventListener("click", closeModal);
     document.getElementById("saveListing").addEventListener("click", addNewListing);
-    window.addEventListener("click", (e) => { if (e.target === document.getElementById("modal")) closeModal(); });
-
-    // Первый рендер — пустая страница
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+        document.getElementById("detailModal").style.display = "none";
+    });
+    window.addEventListener("click", (e) => { 
+        if (e.target === document.getElementById("modal")) closeModal();
+        if (e.target === document.getElementById("detailModal")) document.getElementById("detailModal").style.display = "none";
+    });
+    
+    window.deleteListing = deleteListing;
+    window.toggleFavorite = toggleFavorite;
+    
+    updateFavoritesCount();
     renderListings();
 </script>
 </body>
